@@ -2,17 +2,17 @@ v: list = [3, 17, 15, 5, 10, 9, 13, 15, 2, 1, 16, 9, 15, 1, 9, 14, 5, 18, 18, 1,
 w: list = [6, 12, 17, 17, 10, 12, 1, 5, 16, 8, 4, 11, 14, 13, 8, 9, 10, 15, 10, 8, 10, 1, 1, 14, 19, 12, 8, 4, 10, 19, 15, 11, 17, 5, 10, 19, 11, 9, 6, 11, 19, 1, 15, 16, 17, 15, 16, 10, 11, 9]
 n: int = len(v)
 b: int = 40
-d: list = [[0] * (b+1)] * n
+d: list = [[0 for i in range(0,b+1)] for j in range(0,n)]
 
 for j in range(0,b+1):
   if j >= w[0]:
     d[0][j] = v[0]
 
 for i in range(1,n):
-  for j in range(0,b):
+  for j in range(0,b+1):
     if j < w[i]:
       d[i][j] = d[i-1][j]
     else:
       d[i][j] = max(d[i-1][j], v[i] + d[i-1][j-w[i]])
 
-print(d[n-1][b-1])
+print(d[n-1][b])
